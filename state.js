@@ -1,0 +1,27 @@
+/* Общее состояние. Модули читают и меняют эти поля. */
+const App = {
+  products: [],
+  orders: [],
+  currentSort: "По дате добавления",
+  currentOrderProductFilter: "all",
+  periodKey: "all",
+  editingProductId: null,
+  editingOrderId: null,
+  orderLines: [],
+  lineSeq: 0,
+  startDate: null,
+  endDate: null,
+  reportPeriodKey: "all",
+  reportStartDate: null,
+  reportEndDate: null,
+  reportHideOutOfStock: false,
+  reportProductFilter: "all",
+  profitPeriodKey: "all",
+  profitStartDate: null,
+  profitEndDate: null,
+  profitProductFilter: "all",
+  profitIgnoreExpenses: false,
+  extraExpenses: [],
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth()
+};

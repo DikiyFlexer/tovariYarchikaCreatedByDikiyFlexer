@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dimart — Учет товаров и продаж</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- ==================== РАЗДЕЛ 1: ЗАКАЗЫ ==================== -->
+    <section id="section-orders" class="tab-section active">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h1 class="page-title">Заказы</h1>
+          <div id="selected-period-label" class="period-badge">За все время</div>
+        </div>
+        <button id="btn-period-trigger" class="btn-outline" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Период</span>
+        </button>
+      </header>
+
+      <div class="controls-bar">
+        <button id="btn-filter-trigger" class="btn-control" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Фильтровать: <strong id="selected-filter-label">Все товары</strong></span>
+        </button>
+
+        <div class="summary-pill">
+          Всего заказов: <strong id="orders-total-count">0</strong>
+        </div>
+      </div>
+
+      <main id="orders-list-area" class="main-content-area">
+        <div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <p class="empty-title">Заказов пока нет</p>
+          <p class="empty-subtitle">Нажмите на кнопку «+» в правом нижнем углу, чтобы добавить первый заказ</p>
+        </div>
+      </main>
+
+      <button id="fab-add-order" class="fab-btn" type="button" title="Создать заказ" aria-label="Создать заказ">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 2: ТОВАРЫ ==================== -->
+    <section id="section-products" class="tab-section">
+      <header class="top-header">
+        <h1 class="page-title">Товары</h1>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Всего наименований:</span>
+          <strong id="stat-names-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Количество товаров:</span>
+          <strong id="stat-items-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Сумма продажи товаров:</span>
+          <strong id="stat-sale-sum" class="stat-value">0 ₽</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Сумма закупки товаров:</span>
+          <strong id="stat-purchase-sum" class="stat-value">0 ₽</strong>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="btn-sort-trigger" class="btn-control full-width" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="14" y2="12"></line>
+            <line x1="4" y1="18" x2="9" y2="18"></line>
+          </svg>
+          <span>Сортировать: <strong id="selected-sort-label">По дате добавления</strong></span>
+        </button>
+      </div>
+
+      <main id="products-list-area" class="main-content-area">
+        <div class="empty-state">
+          <div class="empty-icon">🏷️</div>
+          <p class="empty-title">Список товаров пуст</p>
+          <p class="empty-subtitle">Нажмите на кнопку «+» в правом нижнем углу, чтобы добавить товар</p>
+        </div>
+      </main>
+
+      <button id="fab-add-product" class="fab-btn" type="button" title="Добавить товар" aria-label="Добавить товар">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 3: ОТЧЕТЫ ==================== -->
+    <section id="section-reports" class="tab-section">
+      <header class="top-header">
+        <h1 class="page-title">Отчеты</h1>
+        <button id="btn-reports-menu-trigger" class="btn-outline" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span id="selected-report-label">Выбрать отчет</span>
+        </button>
+      </header>
+
+      <main id="reports-content-area" class="main-content-area">
+        <div class="empty-state">
+          <div class="empty-icon">📊</div>
+          <p class="empty-title" id="report-placeholder-title">Раздел отчетов</p>
+          <p class="empty-subtitle" id="report-placeholder-subtitle">Нажмите на кнопку в правом верхнем углу, чтобы выбрать окно «Товары» или «Прибыль»</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 4: НАСТРОЙКИ ==================== -->
+    <section id="section-settings" class="tab-section">
+      <header class="top-header">
+        <h1 class="page-title">Настройки</h1>
+      </header>
+
+      <main class="main-content-area settings-content">
+        <div class="settings-card">
+          <div class="settings-card-title">Экспорт</div>
+          <div class="settings-card-desc">Сохранить все товары, заказы и дополнительные расходы в файл на устройстве.</div>
+          <button id="btn-settings-export" class="btn-outline settings-btn" type="button">Экспорт</button>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-title">Импорт</div>
+          <div class="settings-card-desc">Загрузить данные из файла резервной копии. Текущие данные будут заменены.</div>
+          <button id="btn-settings-import" class="btn-outline settings-btn" type="button">Импорт</button>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-title">Сброс данных</div>
+          <div class="settings-card-desc">Удалить все товары, заказы и дополнительные расходы с этого устройства.</div>
+          <button id="btn-settings-reset" class="settings-btn settings-btn-danger" type="button">Сбросить</button>
+        </div>
+
+        <input id="input-settings-import" type="file" accept=".json,application/json" class="hidden" />
+      </main>
+    </section>
+
+    <!-- ==================== ПОЛНОЭКРАННЫЙ РАЗДЕЛ: ОТЧЕТ «ПРИБЫЛЬ» ==================== -->
+    <section id="screen-report-profit" class="full-screen-page hidden">
+      <header class="form-top-header">
+        <button id="btn-report-profit-back" class="icon-header-btn" type="button" title="Назад" aria-label="Назад">
+          &lt;
+        </button>
+        <h2 class="form-page-title">Прибыль</h2>
+        <span class="header-spacer"></span>
+      </header>
+
+      <div class="form-body">
+        <div class="report-period-row">
+          <span>Период: <strong id="profit-period-label">За все время</strong></span>
+          <button id="btn-profit-period-trigger" class="btn-outline" type="button">Выбрать</button>
+        </div>
+
+        <button id="btn-profit-filter-trigger" class="btn-control" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Фильтровать: <strong id="profit-filter-label">Все товары</strong></span>
+        </button>
+
+        <button id="btn-profit-expenses" class="report-expense-btn" type="button">
+          <span class="report-expense-title">Доп расходы</span>
+          <span id="profit-expenses-value" class="report-expense-sum hidden"></span>
+        </button>
+
+        <h3 class="form-section-title">Итого</h3>
+        <div class="profit-summary">
+          <div class="profit-row">
+            <span>Продажи</span>
+            <strong id="profit-sales">0 ₽</strong>
+          </div>
+          <div class="profit-row">
+            <span>Накладные расходы</span>
+            <strong id="profit-overhead">0 ₽</strong>
+          </div>
+          <div class="profit-row">
+            <span>Доп расходы</span>
+            <strong id="profit-extra">0 ₽</strong>
+          </div>
+          <div class="profit-row">
+            <span>Сумма закупки</span>
+            <strong id="profit-purchase">0 ₽</strong>
+          </div>
+          <div class="profit-row profit-net-row">
+            <span>Чистая прибыль</span>
+            <strong id="profit-net">0 ₽</strong>
+          </div>
+        </div>
+
+        <div class="report-toggle-row">
+          <span>Не учитывать доп расходы</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-ignore-expenses" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ПОЛНОЭКРАННЫЙ РАЗДЕЛ: ОТЧЕТ «ТОВАРЫ» ==================== -->
+    <section id="screen-report-products" class="full-screen-page hidden">
+      <header class="form-top-header">
+        <button id="btn-report-products-back" class="icon-header-btn" type="button" title="Назад" aria-label="Назад">
+          &lt;
+        </button>
+        <h2 class="form-page-title">Отчеты</h2>
+        <span class="header-spacer"></span>
+      </header>
+
+      <div class="form-body">
+        <div class="report-period-row">
+          <span>Период: <strong id="report-period-label">За все время</strong></span>
+          <button id="btn-report-period-trigger" class="btn-outline" type="button">Выбрать</button>
+        </div>
+
+        <button id="btn-report-filter-trigger" class="btn-control" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Фильтровать: <strong id="report-filter-label">Все товары</strong></span>
+        </button>
+
+        <div class="report-stat-row">
+          <div class="stat-card">
+            <span class="stat-label">Продано штук:</span>
+            <strong id="report-sold-count" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Сумма проданных товаров:</span>
+            <strong id="report-sold-sum" class="stat-value">0 ₽</strong>
+          </div>
+        </div>
+
+        <div class="report-toggle-row">
+          <span>Скрыть закончившиеся товары</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-hide-outstock" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div id="report-products-list" class="report-products-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ПОЛНОЭКРАННЫЙ РАЗДЕЛ: СОЗДАТЬ / РЕДАКТИРОВАТЬ ТОВАР ==================== -->
+    <section id="screen-product-form" class="full-screen-page hidden">
+      <header class="form-top-header">
+        <button id="btn-product-form-back" class="icon-header-btn" type="button" title="Назад" aria-label="Назад">
+          &lt;
+        </button>
+        <h2 id="product-form-title" class="form-page-title">Создать товар</h2>
+        <button id="btn-product-form-check" class="icon-header-btn check-btn" type="button" title="Сохранить и выйти" aria-label="Сохранить и выйти">
+          ✓
+        </button>
+      </header>
+
+      <form id="product-form" class="form-body" novalidate>
+        <div class="form-group">
+          <label for="input-product-name" class="form-label">Название товара</label>
+          <input type="text" id="input-product-name" class="form-input" placeholder="Например: Кроссовки Nike" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-product-qty" class="form-label">Количество</label>
+          <input type="number" id="input-product-qty" class="form-input" placeholder="0" min="0" step="1" inputmode="numeric" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-product-sale-price" class="form-label">Цена продажи за 1 шт</label>
+          <input type="number" id="input-product-sale-price" class="form-input" placeholder="0" min="0" step="any" inputmode="decimal" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-product-purchase-price" class="form-label">Закупочная цена</label>
+          <input type="number" id="input-product-purchase-price" class="form-input" placeholder="0" min="0" step="any" inputmode="decimal" />
+        </div>
+      </form>
+
+      <div class="form-bottom-actions">
+        <button id="btn-product-save-exit" class="btn-primary full-btn" type="button">Сохранить и выйти</button>
+        <button id="btn-product-save-more" class="btn-secondary full-btn" type="button">Сохранить и добавить еще</button>
+      </div>
+    </section>
+
+    <!-- ==================== ПОЛНОЭКРАННЫЙ РАЗДЕЛ: СОЗДАНИЕ ЗАКАЗА ==================== -->
+    <section id="screen-order-form" class="full-screen-page hidden">
+      <header class="form-top-header">
+        <button id="btn-order-form-back" class="icon-header-btn" type="button" title="Назад" aria-label="Назад">
+          &lt;
+        </button>
+        <h2 id="order-form-title" class="form-page-title">Создание заказа</h2>
+        <button id="btn-order-form-check" class="icon-header-btn check-btn" type="button" title="Создать заказ" aria-label="Создать заказ">
+          ✓
+        </button>
+      </header>
+
+      <div class="form-body">
+        <h3 class="form-section-title">Товары</h3>
+        <div id="order-lines" class="order-lines"></div>
+
+        <div class="order-mini-summary">
+          <span>Кол-во: <strong id="order-pieces-count">0</strong></span>
+          <span>Сумма: <strong id="order-items-sum">0 ₽</strong></span>
+        </div>
+
+        <h3 class="form-section-title">Детали</h3>
+        <div class="form-group">
+          <label for="input-order-discount" class="form-label">Скидка</label>
+          <input type="number" id="input-order-discount" class="form-input" placeholder="0" min="0" step="any" inputmode="decimal" />
+        </div>
+        <div class="form-group">
+          <label for="input-order-delivery" class="form-label">Доставка</label>
+          <input type="number" id="input-order-delivery" class="form-input" placeholder="0" min="0" step="any" inputmode="decimal" />
+        </div>
+        <div class="form-group">
+          <label for="input-order-commission" class="form-label">Комиссия</label>
+          <input type="number" id="input-order-commission" class="form-input" placeholder="0" min="0" step="any" inputmode="decimal" />
+        </div>
+
+        <div class="order-total-row">
+          <span>Итого</span>
+          <strong id="order-total-sum">0 ₽</strong>
+        </div>
+      </div>
+
+      <div class="form-bottom-actions">
+        <button id="btn-create-order" class="btn-primary full-btn" type="button">Создать заказ</button>
+      </div>
+    </section>
+
+    <!-- ==================== НИЖНЯЯ НАВИГАЦИЯ ==================== -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-item active" data-target="section-orders" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          <line x1="9" y1="12" x2="15" y2="12"></line>
+          <line x1="9" y1="16" x2="13" y2="16"></line>
+        </svg>
+        <span>Заказы</span>
+      </button>
+
+      <button class="nav-item" data-target="section-products" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>Товары</span>
+      </button>
+
+      <button class="nav-item" data-target="section-reports" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>Отчеты</span>
+      </button>
+
+      <button class="nav-item" data-target="section-settings" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== МОДАЛЬНЫЕ ОКНА ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+
+  <!-- Модалка выбора периода (Заказы) -->
+  <div id="modal-period" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Выберите период</h3>
+      <button class="modal-close" data-close="modal-period" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list" id="period-options">
+        <button class="option-btn" data-period="За сегодня" type="button">За сегодня</button>
+        <button class="option-btn" data-period="За неделю" type="button">За неделю</button>
+        <button class="option-btn" data-period="За месяц" type="button">За месяц</button>
+        <button class="option-btn" data-period="За 3 месяца" type="button">За 3 месяца</button>
+        <button class="option-btn" data-period="За год" type="button">За год</button>
+        <button class="option-btn active" data-period="За все время" type="button">За все время</button>
+        <button class="option-btn accent" id="btn-open-calendar" type="button">📅 Выбрать период...</button>
+      </div>
+
+      <!-- Встроенный интерактивный календарь выбора диапазона дат -->
+      <div id="custom-calendar-box" class="calendar-box hidden">
+        <div class="calendar-nav">
+          <button id="cal-prev-month" type="button">&lt;</button>
+          <strong id="cal-month-year">Октябрь 2026</strong>
+          <button id="cal-next-month" type="button">&gt;</button>
+        </div>
+        <div class="calendar-hint" id="cal-hint">Нажмите на начальную дату</div>
+        <div class="calendar-weekdays">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div id="cal-days-grid" class="calendar-days"></div>
+        <div class="calendar-actions">
+          <button id="cal-cancel-btn" class="btn-secondary" type="button">Назад</button>
+          <button id="cal-apply-btn" class="btn-primary" type="button" disabled>Применить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка фильтрации товаров (Заказы) -->
+  <div id="modal-filter" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Фильтровать по товару</h3>
+      <button class="modal-close" data-close="modal-filter" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list" id="filter-options">
+        <button class="option-btn active" data-filter="Все товары" type="button">Все товары</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка сортировки (Товары) -->
+  <div id="modal-sort" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Сортировать товары</h3>
+      <button class="modal-close" data-close="modal-sort" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list" id="sort-options">
+        <button class="option-btn active" data-sort="По дате добавления" type="button">По дате добавления</button>
+        <button class="option-btn" data-sort="От А до Я" type="button">От А до Я</button>
+        <button class="option-btn" data-sort="По увеличению цены" type="button">По увеличению цены</button>
+        <button class="option-btn" data-sort="По уменьшению цены" type="button">По уменьшению цены</button>
+        <button class="option-btn" data-sort="По увеличению количества" type="button">По увеличению количества</button>
+        <button class="option-btn" data-sort="По уменьшению количества" type="button">По уменьшению количества</button>
+        <button class="option-btn" data-sort="Закончившиеся товары" type="button">Показать закончившиеся товары</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка выбора отчета (Отчеты) -->
+  <div id="modal-reports" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Выберите раздел отчета</h3>
+      <button class="modal-close" data-close="modal-reports" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="reports-cards-row">
+        <button class="report-choice-card" data-report="Товары" type="button">
+          <span class="report-choice-icon">📦</span>
+          <strong>Товары</strong>
+        </button>
+        <button class="report-choice-card" data-report="Прибыль" type="button">
+          <span class="report-choice-icon">💰</span>
+          <strong>Прибыль</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка выбора товара в заказе -->
+  <div id="modal-pick-product" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Выберите товар</h3>
+      <button class="modal-close" data-close="modal-pick-product" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list" id="pick-product-options"></div>
+    </div>
+  </div>
+
+  <!-- Модалка действий с заказом -->
+  <div id="modal-order-actions" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3 id="order-actions-title">Заказ</h3>
+      <button class="modal-close" data-close="modal-order-actions" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list">
+        <button id="btn-order-edit" class="option-btn" type="button">Редактировать</button>
+        <button id="btn-order-delete" class="option-btn option-btn-danger" type="button">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка подтверждения удаления заказа -->
+  <div id="modal-order-confirm" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Удаление заказа</h3>
+      <button class="modal-close" data-close="modal-order-confirm" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="confirm-text">Вы уверены?</p>
+      <div class="confirm-actions">
+        <button id="btn-order-confirm-cancel" class="btn-secondary" type="button">Отменить</button>
+        <button id="btn-order-confirm-delete" class="btn-confirm-danger" type="button">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка фильтрации товаров в отчете -->
+  <div id="modal-report-filter" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Фильтровать по товару</h3>
+      <button class="modal-close" data-close="modal-report-filter" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list" id="report-filter-options"></div>
+    </div>
+  </div>
+
+  <!-- Модалка фильтрации товаров в отчете «Прибыль» -->
+  <div id="modal-profit-filter" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Фильтровать по товару</h3>
+      <button class="modal-close" data-close="modal-profit-filter" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list" id="profit-filter-options"></div>
+    </div>
+  </div>
+
+  <!-- Модалка: доп расходы уже есть за период -->
+  <div id="modal-expense-menu" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Доп расходы</h3>
+      <button class="modal-close" data-close="modal-expense-menu" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="option-list">
+        <button id="btn-expense-add" class="option-btn" type="button">Добавить новые доп расходы</button>
+        <button id="btn-expense-edit-list" class="option-btn" type="button">Редактировать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: список доп расходов за период -->
+  <div id="modal-expense-list" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3 id="expense-list-title">Доп расходы за период</h3>
+      <button class="modal-close" data-close="modal-expense-list" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="expense-list-options" class="option-list"></div>
+      <div id="expense-actions-box" class="hidden">
+        <p id="expense-actions-info" class="expense-actions-info"></p>
+        <div class="option-list">
+          <button id="btn-expense-edit" class="option-btn" type="button">Редактировать</button>
+          <button id="btn-expense-delete" class="option-btn option-btn-danger" type="button">Удалить</button>
+        </div>
+        <button id="btn-expense-back-list" class="btn-secondary full-btn expense-back-btn" type="button">Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: форма доп расхода -->
+  <div id="modal-expense-form" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3 id="expense-form-title">Доп расходы</h3>
+      <button class="modal-close" data-close="modal-expense-form" type="button">&times;</button>
+    </div>
+    <div class="modal-body expense-form-body">
+      <div class="form-group">
+        <label class="form-label" for="btn-expense-date">Введите дату</label>
+        <button id="btn-expense-date" class="form-input expense-date-btn is-placeholder" type="button">Выберите дату</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="input-expense-amount">Введите сумму</label>
+        <input id="input-expense-amount" class="form-input" type="number" min="0" step="any" inputmode="decimal" placeholder="0" />
+      </div>
+      <div class="confirm-actions">
+        <button id="btn-expense-cancel" class="btn-secondary" type="button">Отменить</button>
+        <button id="btn-expense-save" class="btn-primary" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: календарь выбора одной даты -->
+  <div id="modal-expense-calendar" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Выберите дату</h3>
+      <button id="btn-expense-cal-close" class="modal-x-btn" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="calendar-nav">
+        <button id="exp-cal-prev" type="button">&lt;</button>
+        <strong id="exp-cal-month-year">Декабрь 2026</strong>
+        <button id="exp-cal-next" type="button">&gt;</button>
+      </div>
+      <div class="calendar-weekdays">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div id="exp-cal-days" class="calendar-days"></div>
+    </div>
+  </div>
+
+  <!-- Модалка подтверждения импорта -->
+  <div id="modal-import-confirm" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Импорт данных</h3>
+      <button class="modal-close" data-close="modal-import-confirm" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="confirm-text">Вы уверены?</p>
+      <p id="import-confirm-info" class="confirm-desc"></p>
+      <div class="confirm-actions">
+        <button id="btn-import-cancel" class="btn-secondary" type="button">Отменить</button>
+        <button id="btn-import-confirm" class="btn-primary" type="button">Импортировать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка подтверждения сброса данных -->
+  <div id="modal-reset-confirm" class="modal-sheet hidden">
+    <div class="modal-header">
+      <h3>Сброс данных</h3>
+      <button class="modal-close" data-close="modal-reset-confirm" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="confirm-text">Вы уверены?</p>
+      <p class="confirm-desc">Все товары, заказы и дополнительные расходы будут удалены с этого устройства.</p>
+      <button id="btn-reset-backup" class="btn-secondary full-btn confirm-backup-btn" type="button">Сохранить резервную копию</button>
+      <div class="confirm-actions">
+        <button id="btn-reset-cancel" class="btn-secondary" type="button">Отменить</button>
+        <button id="btn-reset-confirm" class="btn-confirm-danger" type="button">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast-notification" class="toast hidden"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/products-form.js"></script>
+  <script src="js/products-list.js"></script>
+  <script src="js/orders-form.js"></script>
+  <script src="js/orders-list.js"></script>
+  <script src="js/period.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/report-products.js"></script>
+  <script src="js/extra-expenses.js"></script>
+  <script src="js/report-profit.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

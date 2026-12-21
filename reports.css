@@ -1,0 +1,268 @@
+/* Отчет «Товары» */
+.header-spacer {
+  width: 38px;
+  flex-shrink: 0;
+}
+
+.report-period-row {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+}
+
+.report-period-row strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.report-stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.report-toggle-row {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background-color: #d1d5db;
+  border-radius: 26px;
+  transition: background-color 0.2s;
+}
+
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.switch input:checked + .switch-slider {
+  background-color: var(--primary);
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(20px);
+}
+
+.report-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.report-product-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.report-product-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.report-product-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.report-product-meta .out-of-stock {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.report-sold {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Отчет «Прибыль» */
+.report-expense-btn {
+  width: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s;
+}
+
+.report-expense-btn:hover {
+  background-color: #f9fafb;
+}
+
+.report-expense-sum {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.profit-summary {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.profit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.profit-row + .profit-row {
+  border-top: 1px solid var(--border-color);
+}
+
+.profit-row strong {
+  color: var(--text-main);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profit-net-row {
+  background-color: var(--primary-soft);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.profit-net-row strong {
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.profit-net-row strong.is-negative {
+  color: var(--danger);
+}
+
+/* Форма и список доп расходов */
+.expense-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expense-date-btn {
+  text-align: left;
+  cursor: pointer;
+}
+
+.expense-date-btn.is-placeholder {
+  color: var(--text-muted);
+}
+
+.modal-x-btn {
+  background: #f3f4f6;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.expense-list-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.expense-list-btn strong {
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.expense-actions-info {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.expense-back-btn {
+  margin-top: 10px;
+}
